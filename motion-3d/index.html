@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-root="../" data-mode="motion-3d">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三维动效 — 单广龄作品集 2026</title>
+  <meta name="description" content="单广龄 · 三维设计与动效作品集：3D 角色 IP、产品与包装渲染、动态海报、空间媒体与 3D 实验短片。">
+  <meta name="theme-color" content="#070910">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%236D8CFF'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-weight='900' font-size='26' text-anchor='middle' fill='%2305070D'%3EGL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="mode-3d">
+  <div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- 顶栏 -->
+  <header class="topbar" id="topbar">
+    <a class="brand" href="../" aria-label="单广龄作品集 · 总入口">
+      <span class="brand-mark">GL</span>
+      <span class="brand-text"><strong>单广龄</strong><small>PORTFOLIO 2026</small></span>
+    </a>
+    <nav class="main-nav" aria-label="页面导航">
+      <a href="#works">作品</a>
+      <a href="#about">关于</a>
+      <a href="#toolkit">工具</a>
+      <a href="#experience">经历</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <nav class="directions" aria-label="作品集方向">
+      <a href="../ai-video/"><i></i>AI 视频</a>
+      <a href="../ip-brand/"><i></i>IP 品牌</a>
+      <a href="../motion-3d/" class="active" aria-current="page"><i></i>三维动效</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span class="bars"></span>MENU</button>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="移动端导航">
+      <a href="#works">作品 <small>WORKS</small></a>
+      <a href="#about">关于 <small>ABOUT</small></a>
+      <a href="#toolkit">工具 <small>TOOLKIT</small></a>
+      <a href="#experience">经历 <small>EXPERIENCE</small></a>
+      <a href="#contact">联系 <small>CONTACT</small></a>
+      <div class="mm-divider"></div>
+      <div class="mm-label">三个方向 / DIRECTIONS</div>
+      <a href="../">总入口 <small>HUB</small></a>
+      <a href="../ai-video/" class="mm-dir">AI 视频 · 剪辑后期 <small>01</small></a>
+      <a href="../ip-brand/" class="mm-dir">IP 品牌视觉 <small>02</small></a>
+      <a href="../motion-3d/" class="mm-dir active">三维动效 <small>03</small></a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero hero--3d" aria-label="开场">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-reveal>PORTFOLIO 2026 ✦ 方向 03 / 3D · MOTION · SPATIAL</p>
+          <h1 class="hero-title" data-reveal style="--d:80ms"><span class="chrome-text">FORM</span><em class="chrome-text">IN MOTION.</em></h1>
+          <p class="hero-role" data-reveal style="--d:160ms">三维设计 · 动效设计 · 空间视觉</p>
+          <p class="hero-desc" data-reveal style="--d:220ms">把角色、产品与文化符号放进有体积、有光影、有运动的世界。从建模、材质、灯光到动态与空间呈现，完成一整套能被看见的三维表达。</p>
+          <div class="hero-actions" data-reveal style="--d:280ms">
+            <a class="btn btn-primary" href="#works">进入作品 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#toolkit">看看我的工具箱</a>
+          </div>
+        </div>
+
+        <div class="stage3d" aria-hidden="true">
+          <div class="stage-inner">
+            <span class="stage-glow"></span>
+            <span class="stage-ring"></span>
+            <figure class="s-card s1" data-reveal style="--d:160ms"><img src="../媒体设计/4、扎西德勒/平面海报1/静态海报 (1).jpg" alt="" loading="eager"></figure>
+            <figure class="s-card s2" data-reveal style="--d:230ms"><img src="../IP、品牌设计/7、玉兔兔/1.png" alt="" loading="eager"></figure>
+            <figure class="s-card s3" data-reveal style="--d:300ms"><img src="../产品、包装设计/3、古井贡酒/1.png" alt="" loading="eager"></figure>
+            <figure class="s-card s4" data-reveal style="--d:370ms"><img src="../IP、品牌设计/6、紫金1号/1.png" alt="" loading="eager"></figure>
+            <span class="axis axis-x">X / 03</span>
+            <span class="axis axis-y">Y / 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-foot" aria-hidden="true">
+        <span>单广龄 / SHAN GUANGLING — 杭州 · 萧山</span>
+        <span class="scroll-cue">SCROLL TO EXPLORE <i></i></span>
+      </div>
+    </section>
+
+    <!-- 跑马灯 -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <span>三维角色</span><span>产品渲染</span><span>动态海报</span><span>包装三维</span><span>空间媒体</span><span>交互装置</span><span>3D 短片</span><span>PBR 材质</span><span>BLENDER</span><span>CINEMA 4D</span><span>UNREAL ENGINE</span><span>TOUCHDESIGNER</span>
+        </div>
+        <div class="ticker-group">
+          <span>三维角色</span><span>产品渲染</span><span>动态海报</span><span>包装三维</span><span>空间媒体</span><span>交互装置</span><span>3D 短片</span><span>PBR 材质</span><span>BLENDER</span><span>CINEMA 4D</span><span>UNREAL ENGINE</span><span>TOUCHDESIGNER</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于 -->
+    <section class="section about" id="about">
+      <div class="wrap">
+        <div class="sec-label" data-reveal><b>01</b><span>PROFILE / 关于</span></div>
+        <div class="about-grid">
+          <h2 class="display" data-reveal>好的三维，<br>是让画面有<em>重量</em>，<br>光线会说话。</h2>
+          <div class="about-copy" data-reveal style="--d:120ms">
+            <p class="lead">我是单广龄，三维设计与动效创作者，设计学硕士，本硕均就读于数字媒体艺术方向。</p>
+            <p>我喜欢从“世界观”出发做三维：先确定气质与光，再决定造型、材质与镜头。角色、手办、产品、包装、动态海报、空间媒体与 3D 短片，都是我用来搭建这个世界的手段。</p>
+            <p>工具上熟悉 Blender、Cinema 4D、Unreal Engine、TouchDesigner 与 After Effects。相比单一软件，我更在意最终画面是否成立——材质可不可信、运动有没有节奏、镜头在不在讲故事。</p>
+            <p>除了个人概念项目，我也在 WWAT 当代建筑设计工作室参与过空间媒体与品牌视觉落地，知道如何把三维资产放进真实的商业场景。</p>
+            <div class="tag-row">
+              <span>三维建模</span><span>材质与打光</span><span>产品渲染</span><span>角色 IP</span><span>动态海报</span><span>空间媒体</span><span>交互装置</span><span>3D 短片</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats" data-reveal>
+          <div class="stat"><strong data-count="15">15<sup>件</sup></strong><span>三维与动效收录作品 · 持续更新</span></div>
+          <div class="stat"><strong data-count="5">5<sup>组</sup></strong><span>3D 角色 / 手办 IP · 从设定到渲染</span></div>
+          <div class="stat"><strong data-count="5">5<sup>套</sup></strong><span>产品与包装三维 · 材质 / 灯光 / 场景</span></div>
+          <div class="stat"><strong data-count="50" data-suffix="+">50<sup>+</sup></strong><span>项 · 国内外设计奖项</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品 -->
+    <section class="section works" id="works">
+      <div class="wrap">
+        <div class="works-head">
+          <div>
+            <div class="sec-label" data-reveal><b>02</b><span>SELECTED WORKS / 作品</span></div>
+            <h2 data-reveal>看得见<em>体积</em>的作品。</h2>
+          </div>
+          <div class="works-side" data-reveal style="--d:100ms">
+            <p class="works-total" id="worksTotal">共 15 件作品 · 持续更新</p>
+            <p>从 3D 角色、产品包装到动态海报与实验短片。点开任意一件，里面有完整的影像与过程图。</p>
+          </div>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="作品筛选"></div>
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- 工具箱 -->
+    <section class="section toolkit" id="toolkit">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-label" data-reveal><b>03</b><span>TOOLKIT / 工具箱</span></div>
+            <h2 class="display" data-reveal>我的手艺，<br>装在这些<em>软件</em>里。</h2>
+          </div>
+          <p class="sec-sub" data-reveal style="--d:120ms">不是“会打开”，而是知道每个工具最适合解决哪一步：建模、材质、镜头、动效，还是把三维放进真实空间。</p>
+        </div>
+        <div class="tools-grid">
+          <div class="tool tool-lg" data-reveal>
+            <span class="tool-monogram">BL</span>
+            <div><div class="tool-top"><span>01 / MODEL · RENDER</span><span>核心</span></div><h3>Blender</h3><p>建模、角色、产品、雕刻、UV、材质打光与最终渲染；个人项目的主力工具。</p></div>
+            <div class="tool-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          </div>
+          <div class="tool tool-lg" data-reveal style="--d:70ms">
+            <span class="tool-monogram">C4D</span>
+            <div><div class="tool-top"><span>02 / PRODUCT · MOTION</span><span>产品视觉</span></div><h3>Cinema 4D</h3><p>产品级材质、灯光与动态图形，适合包装、酒类与手办类的高质感镜头。</p></div>
+            <div class="tool-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          </div>
+          <div class="tool tool-lg" data-reveal style="--d:140ms">
+            <span class="tool-monogram">UE</span>
+            <div><div class="tool-top"><span>03 / REALTIME · SPATIAL</span><span>实时场景</span></div><h3>Unreal Engine</h3><p>实时场景搭建、空间镜头与环境氛围，把三维视觉放进可漫游的世界。</p></div>
+            <div class="tool-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          </div>
+          <div class="tool tool-md" data-reveal>
+            <span class="tool-monogram">TD</span>
+            <div><div class="tool-top"><span>04 / INTERACTIVE</span></div><h3>TouchDesigner</h3><p>交互装置、实时视觉与空间映射。</p></div>
+            <div class="tool-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          </div>
+          <div class="tool tool-md" data-reveal style="--d:70ms">
+            <span class="tool-monogram">AE</span>
+            <div><div class="tool-top"><span>05 / COMPOSITING</span></div><h3>After Effects</h3><p>合成、动态图形与片子包装。</p></div>
+            <div class="tool-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          </div>
+          <div class="tool tool-md" data-reveal style="--d:140ms">
+            <span class="tool-monogram">PR</span>
+            <div><div class="tool-top"><span>06 / EDITING</span></div><h3>Premiere Pro</h3><p>剪辑、节奏与成片交付。</p></div>
+            <div class="tool-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          </div>
+          <div class="tool tool-md" data-reveal style="--d:210ms">
+            <span class="tool-monogram">PS</span>
+            <div><div class="tool-top"><span>07 / 2D · TEXTURE</span></div><h3>Photoshop · Illustrator</h3><p>贴图、版式、海报与品牌视觉。</p></div>
+            <div class="tool-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          </div>
+          <div class="tool tool-wide" data-reveal>
+            <span class="tool-monogram">AI</span>
+            <div><div class="tool-top"><span>08 / AIGC ASSIST</span><span>概念加速</span></div><h3>AI 辅助工作流</h3><p>用 Seedream、Seedance、ComfyUI、Tripo 3D 等工具做概念探索、风格测试、贴图与 3D 资产加速；把 AI 当草稿台与放大器，而不是终点。</p></div>
+            <div class="tool-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          </div>
+          <div class="tool tool-wide" data-reveal style="--d:70ms">
+            <span class="tool-monogram">MX</span>
+            <div><div class="tool-top"><span>09 / MOTION · INTERACTIVE</span><span>动态与空间</span></div><h3>动态海报 · 交互展示</h3><p>把静态海报、角色与品牌资产转成动态影像与可交互展示；从节奏设计、镜头切换到现场屏幕，熟练打通静态与动态两种交付形态。</p></div>
+            <div class="tool-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 经历 -->
+    <section class="section experience" id="experience">
+      <div class="wrap">
+        <div class="exp-grid">
+          <div class="exp-intro">
+            <div class="sec-label" data-reveal><b>04</b><span>EXPERIENCE / 经历</span></div>
+            <h2 class="display" data-reveal>用三维搭建世界，<br>也在真实项目里<em>落地。</em></h2>
+            <p data-reveal style="--d:100ms">从空间媒体到品牌视觉，再到现在的 AI 短视频剪辑——不同媒介的训练，最后都会回到同一个问题：画面是否成立。</p>
+            <div class="edu-list" data-reveal style="--d:160ms">
+              <div class="edu"><small>2019 — 2023 · BFA</small><strong>鲁迅美术学院</strong><span>中英数字媒体艺术学院 · 数字媒体艺术 本科</span></div>
+              <div class="edu"><small>2023 — 2026 · MA</small><strong>沈阳航空航天大学</strong><span>设计艺术学院 · 设计学（数字媒体艺术方向）硕士</span></div>
+            </div>
+          </div>
+          <div class="timeline">
+            <div class="tl-item" data-reveal>
+              <time>2024.10 — 2025.04</time>
+              <div>
+                <h3>WWAT 当代建筑设计工作室<small>媒体设计师</small></h3>
+                <p class="tl-role">MEDIA DESIGNER · SPATIAL MEDIA / MOTION</p>
+                <p>参与 GIGGLE 顽笑潮流运动场整层媒体设计：从建筑外立面巨幅标识、室内导视与插画墙，到多屏动态内容与衍生传播物料，把静态与动态视觉放进真实商业空间；同时参与 HEAVEN 品牌与粮仓园区 IP 的视觉落地。</p>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal style="--d:80ms">
+              <time>2023 — 2026</time>
+              <div>
+                <h3>硕士阶段 · 代表创作<small>三维 / 动效 / 交互</small></h3>
+                <p class="tl-role">MA · SELECTED PROJECTS</p>
+                <p>完成《扎西德勒》八吉祥 3D 视觉与动态海报、《D²+T²=EVERYONE²》交互装置、《E-secret》与《The Original Senses》3D 短片，以及《九曲黄河阵》3D 角色与服务设计等概念项目，持续探索三维在叙事与空间里的可能。</p>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal style="--d:160ms">
+              <time>2026.08 — 至今</time>
+              <div>
+                <h3>杭州无堂网络<small>AI 剪辑</small></h3>
+                <p class="tl-role">AI VIDEO EDITOR · 自营图书短视频</p>
+                <p>负责公司自营图书短视频的 AI 剪辑与成片：AI 画面 + 图书素材混剪，口播、字幕包装与批量出片。在内容生产的一线，保持对镜头节奏与画面质感的训练。</p>
+              </div>
+            </div>
+            <div class="tl-item" data-reveal style="--d:240ms">
+              <time>2019 — 2026</time>
+              <div>
+                <h3>奖项与荣誉<small>50+ 项</small></h3>
+                <p class="tl-role">AWARDS & HONORS</p>
+                <p>累计 50 余项国内外设计奖项，一等学业奖学金、优秀毕业生、中共党员。</p>
+                <div class="award-list">
+                  <span>NCDA 未来设计师 国赛一等奖</span><span>全国大学生广告艺术大赛 一等奖</span><span>中国好创意 二等奖</span><span>中国大学生文化创意设计大赛 国赛二等奖</span><span>蓝桥杯视觉艺术设计赛 三等奖</span><span>CADA 日本概念艺术设计奖</span><span>ITCD 国际潮流文化设计 银奖</span><span>香港大学生当代设计奖 铜奖</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 其他方向 -->
+    <section class="cross" aria-label="其他作品集方向">
+      <div class="wrap">
+        <div class="cross-head">
+          <h3 data-reveal>其他两个方向</h3>
+          <span data-reveal>01 / 02 — EXPLORE MORE</span>
+        </div>
+        <div class="cross-grid is-two">
+          <a class="cross-card" href="../ai-video/" style="--cc:#D9FF3F;--d:0ms" data-reveal>
+            <div><small>DIRECTION 01</small><br><strong>AI 视频 · 剪辑后期</strong><br><em>AI VIDEO / POST-PRODUCTION</em></div>
+            <span class="cross-go">进入方向 01 →</span>
+          </a>
+          <a class="cross-card" href="../ip-brand/" style="--cc:#FF4D24;--d:90ms" data-reveal>
+            <div><small>DIRECTION 02</small><br><strong>IP 品牌视觉</strong><br><em>IP · BRAND · PACKAGING</em></div>
+            <span class="cross-go">进入方向 02 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>CONTACT ✦ 方向 03 / 3D · MOTION · SPATIAL</p>
+        <h2 data-reveal>把脑海里的世界，<em>做成真的。</em></h2>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:870273495@qq.com" data-reveal>
+            <span>EMAIL / 邮箱</span><strong>870273495@qq.com</strong><i>↗</i>
+          </a>
+          <a class="contact-card" href="tel:13674193337" data-reveal style="--d:80ms">
+            <span>PHONE / 电话</span><strong>136 7419 3337</strong><i>↗</i>
+          </a>
+          <button class="contact-card" type="button" data-copy-wechat data-reveal style="--d:160ms" aria-label="复制微信号 asd870273495">
+            <span>WECHAT / 微信 · 点击复制</span><strong>asd870273495</strong><i>⧉</i>
+          </button>
+        </div>
+        <div class="contact-note">
+          <span>求职意向：三维设计 / 动效设计 / 空间视觉</span>
+          <span>现居 杭州 · 萧山 — 单广龄 SHAN GUANGLING</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 单广龄 SHAN GUANGLING · PORTFOLIO V3</span>
+    <span class="footer-links">
+      <a href="../">作品集总入口</a>
+      <a href="../ai-video/">AI 视频 · 剪辑后期</a>
+      <a href="../ip-brand/">IP 品牌视觉</a>
+      <a href="#top">回到顶部 ↑</a>
+    </span>
+  </footer>
+
+  <!-- 项目详情 -->
+  <dialog class="project-dialog" id="projectDialog" aria-label="项目详情">
+    <div class="dialog-bar">
+      <span class="dialog-bar-label">CASE <b>01</b> / 15</span>
+      <div class="dialog-nav">
+        <button class="icon-btn" type="button" data-dialog-prev aria-label="上一个项目">←</button>
+        <span class="dialog-count">01 / 15</span>
+        <button class="icon-btn" type="button" data-dialog-next aria-label="下一个项目">→</button>
+        <button class="icon-btn close-btn" type="button" data-dialog-close aria-label="关闭详情">×</button>
+      </div>
+    </div>
+    <div class="dialog-scroll"><div class="dialog-content"></div></div>
+  </dialog>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
