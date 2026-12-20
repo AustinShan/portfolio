@@ -121,7 +121,18 @@ const pages = [['', 'index.html'], ['ai-video/', 'ai-video/index.html'], ['ip-br
 let inlineCount = 0;
 for (const [base, rel] of pages) {
   const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-  const re = /(?:src|href|data-src|poster)="(\.\.?\/[^"#?]+)"/g;
+  /* data-src 由 app.js 拼上 data-root 后再赋给视频：值必须是“相对站点根”的路径，
+     不能自己再带 ../，否则线上 /portfolio/ai-video/ 会解析成站点根而 404 */
+  const dsRe = /data-src="([^"]+)"/g;
+  let dsm;
+  while ((dsm = dsRe.exec(html))) {
+    inlineCount++;
+    const raw = dsm[1];
+    if (/^\.{1,2}\/|^\//.test(raw)) { errors.push(`${rel} data-src="${raw}" 不应带相对前缀（app.js 会自动加 data-root）`); continue; }
+    const r = checkFile(path.posix.normalize(raw));
+    if (!r.ok) errors.push(`${rel} data-src="${raw}" → ${r.reason}`);
+  }
+  const re = /(?:src|href|poster)="(\.\.?\/[^"#?]+)"/g;
   let m;
   while ((m = re.exec(html))) {
     const ref = decodeURIComponent(m[1]);
