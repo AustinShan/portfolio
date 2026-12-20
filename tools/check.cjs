@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const sandbox = { window: {}, console };
@@ -22,21 +23,40 @@ function listDir(dir) {
   }
   return dirCache.get(dir);
 }
-/* 逐段检查路径大小写是否与磁盘完全一致 */
-function checkFile(rel) {
+
+/* 线上跑在 Linux（区分大小写），所以以 git 索引里的文件名大小写为准。
+   Windows 本地磁盘不区分大小写，只看磁盘会漏掉 “.MP4 vs .mp4” 这类上线才 404 的问题。 */
+let tracked = null, trackedLower = null;
+try {
+  const out = execFileSync('git', ['-c', 'core.quotepath=false', 'ls-files', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  tracked = new Set(out.split('\0').filter(Boolean));
+  trackedLower = new Map([...tracked].map(f => [f.toLowerCase(), f]));
+} catch (e) { warns.push('无法读取 git 索引，仅按本地磁盘检查（大小写问题可能漏检）'); }
+
+function fsExistsExact(rel) {
   const parts = rel.split('/');
   let cur = ROOT;
-  for (let i = 0; i < parts.length; i++) {
+  for (const part of parts) {
     const names = listDir(cur);
-    if (!names || !names.has(parts[i])) {
-      // Windows 大小写不敏感：如果忽略大小写能找到，说明大小写写错了
-      const loose = names && [...names].find(n => n.toLowerCase() === parts[i].toLowerCase());
-      if (loose) return { ok: false, reason: `大小写不一致：应为 "${loose}"` };
-      return { ok: false, reason: '文件不存在' };
-    }
-    cur = path.join(cur, parts[i]);
+    if (!names) return false;
+    const hit = [...names].find(n => n === part) || [...names].find(n => n.toLowerCase() === part.toLowerCase());
+    if (!hit) return false;
+    cur = path.join(cur, hit);
   }
-  return { ok: true };
+  return true;
+}
+
+function checkFile(rel) {
+  if (tracked) {
+    if (tracked.has(rel)) {
+      return fsExistsExact(rel) ? { ok: true } : { ok: false, reason: 'git 已跟踪但本地磁盘找不到文件' };
+    }
+    const real = trackedLower.get(rel.toLowerCase());
+    if (real) return { ok: false, reason: `大小写与仓库不一致：线上实际文件名是 "${path.posix.basename(real)}"` };
+    if (fsExistsExact(rel)) return { ok: false, reason: '文件在本地存在但还没 git add，推送后线上会 404' };
+    return { ok: false, reason: '文件不存在' };
+  }
+  return fsExistsExact(rel) ? { ok: true } : { ok: false, reason: '文件不存在' };
 }
 
 const projectIds = Object.keys(PF.projects || {});
