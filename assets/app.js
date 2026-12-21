@@ -18,7 +18,12 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const mediaUrl = f => root + f.split('/').map(encodeURIComponent).join('/');
+  const MEDIA_BASE = 'https://portfolio-1461958818.cos.ap-beijing.myqcloud.com';
+  const mediaUrl = f => {
+    if (/^https?:\/\//.test(f)) return f;
+    const rel = f.split('/').map(encodeURIComponent).join('/');
+    return MEDIA_BASE + '/' + rel;
+  };
   const pad = (n, w = 2) => String(n).padStart(w, '0');
   const fmtDur = sec => { const s = Math.max(0, Math.round(sec)); return `${pad(Math.floor(s / 60))}:${pad(s % 60)}`; };
   const aspectWord = (w, h) => { const r = w / h; return r > 2.05 ? '超宽画幅' : r > 1.2 ? '横屏' : r < 0.8 ? '竖屏' : '方屏'; };
