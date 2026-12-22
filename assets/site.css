@@ -321,6 +321,32 @@ html[data-mode="ip-brand"] .pcard-btn:hover .card-arrow { color: var(--accent); 
 [data-mode="ai-video"] .works-grid.is-filtered .pcard[data-wide="1"] .card-media { aspect-ratio: 16 / 9; }
 [data-mode="ai-video"] .pcard:not([data-wide="1"]) .card-summary { -webkit-line-clamp: 2; }
 
+/* AI: 无堂商业成片精选导览 */
+.commercial-strip { position: relative; overflow: hidden; margin-top: clamp(26px, 3vw, 42px); padding: clamp(22px, 2.6vw, 34px); border-radius: var(--radius); border: 1px solid rgba(217, 255, 63, .26); background: linear-gradient(112deg, rgba(217, 255, 63, .11) 0%, rgba(19, 21, 25, .95) 42%, rgba(15, 17, 21, .96) 100%); }
+.commercial-strip::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 79px, rgba(244, 243, 237, .045) 79px 80px); pointer-events: none; }
+.commercial-strip::after { content: ""; position: absolute; width: 360px; height: 360px; right: -7%; top: -80%; border-radius: 50%; background: radial-gradient(circle, rgba(217, 255, 63, .24), transparent 68%); filter: blur(8px); pointer-events: none; }
+.cs-head, .cs-body { position: relative; z-index: 1; }
+.cs-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.cs-kicker { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border-radius: 999px; background: rgba(217, 255, 63, .1); border: 1px solid rgba(217, 255, 63, .34); color: var(--accent); font: 600 11px/1 var(--f-mono); letter-spacing: .08em; }
+.cs-kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(217, 255, 63, .18); }
+.cs-count { font: 500 11px/1 var(--f-mono); letter-spacing: .08em; color: var(--muted); }
+.cs-count b { font-size: 15px; font-weight: 700; color: var(--ink); }
+.cs-body { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: clamp(20px, 3vw, 46px); align-items: end; margin-top: clamp(20px, 2.2vw, 28px); }
+.cs-title { font-size: clamp(28px, 3vw, 46px); font-weight: 800; letter-spacing: -.045em; line-height: 1.1; }
+.cs-title em { display: block; margin-top: 12px; font: 600 10.5px/1.5 var(--f-mono); font-style: normal; letter-spacing: .12em; color: var(--accent); }
+.cs-desc { margin-top: 14px; max-width: 58ch; color: var(--muted); font-size: 13.5px; line-height: 1.8; }
+.cs-tags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cs-tags span { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(7, 8, 10, .46); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.cs-tags b { font: 600 10px/1 var(--f-mono); letter-spacing: .06em; color: var(--accent); }
+.commercial-strip + .filters { margin-top: clamp(24px, 2.6vw, 36px); }
+@media (max-width: 860px) {
+  .commercial-strip .cs-body { grid-template-columns: 1fr; align-items: start; }
+  .cs-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .cs-tags { grid-template-columns: 1fr; }
+}
+
 /* AI: 正在进行的商业项目横幅 */
 [data-mode="ai-video"] .works-grid .wip-card, [data-mode="ai-video"] .works-grid.is-filtered .wip-card { grid-column: 1 / -1; }
 .wip-card { grid-column: 1 / -1; position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line-strong); background: linear-gradient(115deg, #14170D 0%, #101216 46%, #18120C 100%); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); min-height: 210px; }
