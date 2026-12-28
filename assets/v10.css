@@ -1,0 +1,43 @@
+/* v10 · 旗舰案例入口 + AI 页混剪封面播放（增量样式；与 pf.css 叠加使用） */
+/* ============================================================
+   v10 · 旗舰案例入口（Hub + AI 分类页）
+   ============================================================ */
+:root{--acid:#c8ff2e}
+.flagship-strip{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,2vw,34px);align-items:center;
+  margin-top:clamp(24px,3.4vw,48px);padding:clamp(16px,2vw,26px) clamp(16px,2vw,30px);
+  background:var(--ink);color:#fff;border:1.5px solid var(--ink);overflow:hidden;
+  transition:background .2s ease,color .2s ease}
+.flagship-strip::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0 62%,rgba(200,255,46,.09) 62% 100%)}
+.flagship-strip>*{position:relative}
+.fs-k{font-family:var(--disp);font-size:10.5px;letter-spacing:.08em;line-height:1.2;color:var(--acid);
+  border:1px solid var(--acid);padding:7px 10px;white-space:nowrap;transition:border-color .2s,color .2s}
+.fs-t{font-size:clamp(18px,2vw,34px);font-weight:900;line-height:1.22;letter-spacing:.01em}
+.fs-t small{display:block;font-size:clamp(10px,.78vw,11.5px);letter-spacing:.1em;line-height:1.6;font-weight:500;color:#b9b9b9;margin-top:7px;transition:color .2s}
+.fs-go{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.12em;font-weight:700;white-space:nowrap;color:var(--acid);transition:color .2s}
+.fs-go i{display:inline-block;width:42px;height:1.5px;background:currentColor;position:relative;transition:width .25s ease}
+.fs-go i::after{content:'';position:absolute;right:0;top:-4px;width:9px;height:9px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}
+.flagship-strip:hover,.flagship-strip:focus-visible{background:var(--acid);color:var(--ink)}
+.flagship-strip:hover .fs-k,.flagship-strip:focus-visible .fs-k{border-color:var(--ink);color:var(--ink)}
+.flagship-strip:hover .fs-t small,.flagship-strip:focus-visible .fs-t small{color:#2b2b2b}
+.flagship-strip:hover .fs-go,.flagship-strip:focus-visible .fs-go{color:var(--ink)}
+.flagship-strip:hover .fs-go i,.flagship-strip:focus-visible .fs-go i{width:54px}
+@media(max-width:860px){
+  .flagship-strip{grid-template-columns:1fr;gap:11px}
+  .fs-k{justify-self:start}
+  .fs-go{justify-content:flex-start}
+}
+@media(max-width:760px){
+  .top:not(.dark) .nav{gap:10px;font-size:9.5px}
+}
+
+/* v10 · AI 页混剪封面播放 */
+.reel-poster .reel-tag{position:absolute;left:0;top:0;z-index:2;background:#0b0b0b;color:#fff;border-right:1.5px solid var(--acid);border-bottom:1.5px solid var(--acid);padding:8px 11px;font-size:10px;letter-spacing:.12em;font-weight:700}
+.reel-poster video{cursor:pointer}
+.reel-poster .reel-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:inline-flex;align-items:center;gap:10px;background:var(--acid);color:#0b0b0b;border:1.5px solid #0b0b0b;padding:14px 20px;font-family:var(--sans);font-size:12px;font-weight:900;letter-spacing:.12em;line-height:1;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.35);transition:opacity .2s ease,transform .2s ease}
+.reel-poster .reel-play i{display:inline-block;width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.reel-poster .reel-play:hover{transform:translate(-50%,-52%)}
+.reel-poster.playing .reel-play{opacity:0;pointer-events:none}
+@media(max-width:760px){
+  .reel-poster .reel-play{padding:11px 14px;font-size:11px}
+}
